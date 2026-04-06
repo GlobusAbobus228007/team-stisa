@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Команда СТИСА</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: white;
+            font-size: 1.5em;
+            margin-bottom: 50px;
+            opacity: 0.9;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .person-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .person-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            color: white;
+            border: 5px solid #667eea;
+            object-fit: cover;
+        }
+        
+        .person-card h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+        
+        .position {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .info-section {
+            display: none;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            text-align: left;
+        }
+        
+        .info-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .info-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+            text-align: center;
+        }
+        
+        .info-item {
+            margin: 15px 0;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            line-height: 1.6;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            color: #555;
+        }
+        
+        .about-text {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            line-height: 1.8;
+            color: #555;
+            font-style: italic;
+        }
+        
+        .close-btn {
+            background: #e74c3c;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            padding: 20px;
+            opacity: 0.9;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin: 5px 5px 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👥 Команда СТИСА</h1>
+        <p class="subtitle">Лабораторная работа по Docker | 2026</p>
+        
+        <div class="team-grid">
+            <!-- Person 1 - Павел -->
+            <div class="person-card">
+                <img src="https://i.ibb.co/fdPVYM1q/person1.jpg" alt="Павел Завадский" class="photo" style="object-fit: cover;">
+                <h2>Завадский Павел Андреевич</h2>
+                <div class="position">Руководитель</div>
+                <button class="btn" onclick="showInfo('person1')">Подробнее</button>
+                
+                <div id="person1" class="info-section">
+                    <h3>Завадский Павел Андреевич</h3>
+                    
+                    <div class="info-item">
+                        <span class="info-label">📧 Email:</span>
+                        <span class="info-value">Goldenmilk666.2.0@bk.ru</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">📱 Телефон:</span>
+                        <span class="info-value">+7 (980) 309-80-11</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">🎓 Образование:</span>
+                        <span class="info-value">15 высших образований 🏆</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">🏷️ Теги:</span>
+                        <span class="info-value">
+                            <span class="badge">💪 Зал</span>
+                            <span class="badge">🍩 Сладкоежка</span>
+                            <span class="badge">😄 В меру упитанный</span>
+                        </span>
+                    </div>
+                    
+                    <div class="about-text">
+                        <strong>О себе:</strong> Прилежный мужчина, любит ходить в зал, обожает что-нибудь сладенькое. Карим говорит, что толстый, но это не так — я в меру упитанный! А ещё Вова говорит, что я дурачок 😅
+                    </div>
+                    
+                    <button class="btn close-btn" onclick="closeInfo('person1')">Закрыть</button>
+                </div>
+            </div>
+            
+            <!-- Person 2 - Степан -->
+            <div class="person-card">
+                <img src="https://i.ibb.co/5gF6wMm3/person2.jpg" alt="Степан Шаронов" class="photo" style="object-fit: cover;">
+                <h2>Шаронов Степан Геннадьевич</h2>
+                <div class="position">Бездарь</div>
+                <button class="btn" onclick="showInfo('person2')">Подробнее</button>
+                
+                <div id="person2" class="info-section">
+                    <h3>Шаронов Степан Геннадьевич</h3>
+                    
+                    <div class="info-item">
+                        <span class="info-label">📧 Email:</span>
+                        <span class="info-value">Нет email 😅</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">📱 Телефон:</span>
+                        <span class="info-value">+7 (920) 778-19-73</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">🎓 Образование:</span>
+                        <span class="info-value">19 высших образований 🎓</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">🏷️ Теги:</span>
+                        <span class="info-value">
+                            <span class="badge">🚗 На права</span>
+                            <span class="badge">🎓 ВУЦ</span>
+                            <span class="badge">💍 Есть дама</span>
+                            <span class="badge">🙏 Всегда извиняется</span>
+                        </span>
+                    </div>
+                    
+                    <div class="about-text">
+                        <strong>О себе:</strong> Немножечко дурачок, поленький. Имеется дама всей жизни (на свадьбу до сих пор не пригласил 😄). Хочет сдать на права и поступить в ВУЦ. Всегда извиняется (зачем-то)...
+                    </div>
+                    
+                    <button class="btn close-btn" onclick="closeInfo('person2')">Закрыть</button>
+                </div>
+            </div>
+            
+            <!-- Person 3 - Владимир -->
+            <div class="person-card">
+                <img src="https://i.ibb.co/S7B3YpwN/person3.jpg" alt="Владимир Прохоров" class="photo" style="object-fit: cover;">
+                <h2>Прохоров Владимир Олегович</h2>
+                <div class="position">Разработчик</div>
+                <button class="btn" onclick="showInfo('person3')">Подробнее</button>
+                
+                <div id="person3" class="info-section">
+                    <h3>Прохоров Владимир Олегович</h3>
+                    
+                    <div class="info-item">
+                        <span class="info-label">📧 Email:</span>
+                        <span class="info-value">phanntom-lord@yandex.ru</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">📱 Телефон:</span>
+                        <span class="info-value">+7 (915) 014-05-52</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">🎓 Образование:</span>
+                        <span class="info-value">2 высших образования</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">🏷️ Теги:</span>
+                        <span class="info-value">
+                            <span class="badge">🎸 Гитарист</span>
+                            <span class="badge">🤘 Рок-н-рольщик</span>
+                            <span class="badge">🧠 Умный</span>
+                            <span class="badge">🔥 Эщкере</span>
+                            <span class="badge">🎓 ВУЦ</span>
+                        </span>
+                    </div>
+                    
+                    <div class="about-text">
+                        <strong>О себе:</strong> Гитарист, рок-н-рольщик, умный, худенький. Обзывает всегда Пашу, тоже хочет поступить в ВУЦ, а ещё любит делать Эщкере! 🤘
+                    </div>
+                    
+                    <button class="btn close-btn" onclick="closeInfo('person3')">Закрыть</button>
+                </div>
+            </div>
+            
+            <!-- Person 4 - Даниил -->
+            <div class="person-card">
+                <img src="https://i.ibb.co/0p62sF2T/person4.jpg" alt="Даниил Бутряков" class="photo" style="object-fit: cover;">
+                <h2>Бутряков Даниил Алексеевич</h2>
+                <div class="position">Дизайнер (вымышленный)</div>
+                <button class="btn" onclick="showInfo('person4')">Подробнее</button>
+                
+                <div id="person4" class="info-section">
+                    <h3>Бутряков Даниил Алексеевич</h3>
+                    
+                    <div class="info-item">
+                        <span class="info-label">📧 Email:</span>
+                        <span class="info-value">butriackov.dan@mail.ru</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">📱 Телефон:</span>
+                        <span class="info-value">+7 (985) 986-00-34</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">🎓 Образование:</span>
+                        <span class="info-value">Первые 4 класса 😂</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">🏷️ Теги:</span>
+                        <span class="info-value">
+                            <span class="badge">🏃 Прогульщик</span>
+                            <span class="badge">💍 Скрывает даму</span>
+                            <span class="badge">😎 По понятиям</span>
+                            <span class="badge">👌 Хороший кент</span>
+                        </span>
+                    </div>
+                    
+                    <div class="about-text">
+                        <strong>О себе:</strong> Простой человек, прогульщик ещё тот! Свою даму скрывает (на свадьбе увидим 👀). Живёт по понятиям, хороший кент — всегда на волне! 🌊
+                    </div>
+                    
+                    <button class="btn close-btn" onclick="closeInfo('person4')">Закрыть</button>
+                </div>
+            </div>
+            
+            <!-- Person 5 - Карим -->
+            <div class="person-card">
+                <img src="https://i.ibb.co/BHS1JBfZ/person5.jpg" alt="Карим Каримов" class="photo" style="object-fit: cover;">
+                <h2>Каримов Карим Альбертович</h2>
+                <div class="position">Алконавт</div>
+                <button class="btn" onclick="showInfo('person5')">Подробнее</button>
+                
+                <div id="person5" class="info-section">
+                    <h3>Каримов Карим Альбертович</h3>
+                    
+                    <div class="info-item">
+                        <span class="info-label">📧 Email:</span>
+                        <span class="info-value">chayka.kek@gmail.com</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">📱 Телефон:</span>
+                        <span class="info-value">+7 (925) 516-48-40</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">🎓 Образование:</span>
+                        <span class="info-value">67 высших образований 🏆</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">🏷️ Теги:</span>
+                        <span class="info-value">
+                            <span class="badge">🕌 Мусульманин</span>
+                            <span class="badge">🍯 Чак-чак</span>
+                            <span class="badge">💪 Зал</span>
+                            <span class="badge">🦁 ТИМОН (легенда)</span>
+                            <span class="badge">🎓 ВУЦ</span>
+                        </span>
+                    </div>
+                    
+                    <div class="about-text">
+                        <strong>О себе:</strong> ЕДИНСТВЕННЫЙ крутой мусульманин! Любит чак-чак, кушал свинину 😅, обижается всегда когда Паша шутит. Ходит в зал (уважаю 💪)! У него есть Альберт, а также ТИМОН (он легенда 🦁). ВУЦ тоже поступает!
+                    </div>
+                    
+                    <button class="btn close-btn" onclick="closeInfo('person5')">Закрыть</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 | Лабораторная работа по Docker</p>
+            <p>📚 СТИСА | Группа ШМС-211</p>
+        </div>
+    </div>
+    
+    <script>
+        function showInfo(personId) {
+            // Закрываем все остальные секции
+            const allSections = document.querySelectorAll('.info-section');
+            allSections.forEach(section => {
+                if (section.id !== personId) {
+                    section.classList.remove('active');
+                }
+            });
+            
+            // Открываем нужную
+            const section = document.getElementById(personId);
+            section.classList.add('active');
+            
+            // Плавная прокрутка к секции
+            section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        function closeInfo(personId) {
+            const section = document.getElementById(personId);
+            section.classList.remove('active');
+        }
+    </script>
+</body>
+</html>
